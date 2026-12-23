@@ -4,8 +4,11 @@ function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 const last=book.find(e=>e.audio===get('last'))
 Vue.createApp({
  data:()=>({book,last,home:true,current:last||book[0],chapter:(last||book[0]).chapter,
-   speed:1,line:0,follow:true,error:'',pending:null}),
+   repeatOne:false,speed:1,line:0,follow:true,error:'',pending:null}),
  computed:{
+   position(){return book.findIndex(e=>e.audio===this.current.audio)},
+   previous(){return book[this.position-1]},
+   following(){return book[this.position+1]},
    chapters(){return [...new Set(book.map(e=>e.chapter))]},
    list(){return book.filter(e=>e.chapter===this.chapter)}
  },
@@ -35,10 +38,10 @@ Vue.createApp({
      const j=Math.max(0,this.current.lines.filter(l=>l[3]<=a.currentTime+.04).length-1)
      if(j!==this.line){this.line=j;this.center()}
    },
-   next(){
+   ended(){
      save(this.current.audio,0)
-     const e=book[book.findIndex(x=>x.audio===this.current.audio)+1]
-     if(e&&e.chapter===this.chapter)this.open(e)
+     if(this.repeatOne){this.jump(0);return}
+     if(this.following?.chapter===this.chapter)this.open(this.following)
    },
    part(p){this.jump(this.current.lines.findIndex(l=>l[0]===p))},
    jump(j){

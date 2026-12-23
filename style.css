@@ -11,3 +11,9 @@ header select{max-width:60%}button,select{font-family:inherit}body{overscroll-be
 .reading{line-height:1.8;border-top:1px solid #42655c;padding:15px 4px}
 .reading summary{cursor:pointer;font-weight:bold}.reading small{display:inline;color:#ffca73}
 .reading p{white-space:pre-wrap}.meta strong{max-width:63%}
+.transport{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:7px;margin-bottom:12px;font-size:15px}
+.transport button{min-height:44px;padding:6px 2px;font-weight:600;white-space:nowrap}
+.transport button[aria-pressed=true]{background:#ffca73;color:#103d36}
+.transport button:disabled{opacity:.48;cursor:default;color:inherit}
+@media(max-width:360px){.transport{font-size:13px}}
+@media(max-height:570px){main{overflow:auto}section{min-height:125px;padding-bottom:40px}nav{margin:5px 0}}

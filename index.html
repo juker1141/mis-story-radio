@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MIS 故事電台</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#103d36"><link rel="stylesheet" href="style.css?v=12">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#103d36"><link rel="stylesheet" href="style.css?v=controls1">
 <div id="app" v-cloak>
 <article v-if="home">
 <header><span>◖)))　MIS 故事電台</span><button v-if="last" @click="open(last)">繼續聽 ▶</button></header>
@@ -17,7 +17,12 @@
 <button v-for="([part,who,text,t],j) in current.lines" :class="{active:j===line}" @click="jump(j)"><small>{{who}}　·　{{['開場','故事','考前重點','片尾'][part]}}　{{clock(t)}}</small>{{text}}</button>
 </section>
 <nav><button @click="part(1)">故事</button><button @click="part(2)">考前重點</button><button @click="jump(line)">重聽這段</button><button id="follow" @click="follow=!follow;center()">{{follow?'跟讀中':'回到播放'}}</button><select aria-label="倍速" v-model.number="speed" @change="$refs.audio.playbackRate=speed"><option v-for="n in [.8,1,1.25,1.5,2]" :value="n">{{n}}×</option></select></nav>
+<div class="transport" role="group" aria-label="播放控制">
+  <button :disabled="!previous" :title="previous?.title" @click="open(previous)"><span aria-hidden="true">‹ </span>上一篇</button>
+  <button :aria-pressed="repeatOne" aria-label="單曲重複" @click="repeatOne=!repeatOne">單曲重複 · {{repeatOne?'開':'關'}}</button>
+  <button :disabled="!following" :title="following?.title" @click="open(following)">下一篇<span aria-hidden="true"> ›</span></button>
+</div>
 <div id="status" role="status">{{error}}</div>
-<audio controls ref="audio" preload="none" @timeupdate="tick" @ended="next" @loadedmetadata="resume" @error="error='音檔載入失敗，請重新整理'"></audio>
+<audio controls ref="audio" preload="none" @timeupdate="tick" :loop="repeatOne" @ended="ended" @loadedmetadata="resume" @error="error='音檔載入失敗，請重新整理'"></audio>
 </main></div>
-<script src="vue.js"></script><script src="library.js?v=chapters12"></script><script src="app.js"></script></html>
+<script src="vue.js"></script><script src="library.js?v=chapters12"></script><script src="app.js?v=controls1"></script></html>
