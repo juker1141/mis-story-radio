@@ -58,3 +58,8 @@ footer audio{display:block}
 :root[data-theme=cocoa] section .active small{color:#ebc0aa}
 .tabs button.chosen:hover{color:var(--bg)}
 footer audio{height:54px}
+.downloads{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 14px}
+.downloads span{margin-right:auto}
+.downloads button{padding:9px;color:var(--accent)}
+.downloads button:disabled{opacity:.6;cursor:default}
+article p[role=status]{font-size:14px;color:var(--accent)}

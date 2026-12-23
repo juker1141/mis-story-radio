@@ -19,8 +19,15 @@ try { document.documentElement.dataset.theme = localStorage.getItem('mis-theme')
 <path d="M19 42v12m-6-6h12m81 21v10m-5-5h10" stroke-width="2.5"/>
 </g><g fill="currentColor"><circle cx="56" cy="93" r="4"/><circle cx="69" cy="95" r="4"/><circle cx="62" cy="82" r="4"/><circle cx="76" cy="84" r="4"/><circle cx="52" cy="73" r="3"/></g></svg><small>管理資訊系統　 /　 期末複習</small><h1>今天想聽哪一章？</h1>
 <div class="tabs"><button v-for="c in chapters" :class="{chosen:c===chapter}" @click="chapter=c">第 {{c}} 章</button></div></div>
+<div v-if="updateReady" class="downloads">有新版本<button :disabled="!!busy||updating" @click="applyUpdate">重新載入更新</button></div>
 <div class="meta"><strong>{{list[0].series || (chapter===6?'日光茶飲店一家人':'第 '+chapter+' 章')}}</strong><span>{{list.length}} 集 ・ {{Math.round(list.reduce((a,e)=>a+e.dur,0)/60)}} 分鐘</span></div>
-<template v-for="e in list" :key="e.audio"><button class="episode" @click="open(e)"><b>{{pad(e.ep)}}</b><div>{{e.topic}}<small>{{e.title}}</small></div><time>{{clock(e.dur)}}　▶</time></button>
+<div v-if="available" class="downloads">
+<span aria-live="polite">{{offline?'離線中 · ':''}}{{complete?'整章可離線播放':countSaved?'已下載 '+countSaved+' / '+list.length+' 集':'約 '+mb+' MB'}}</span>
+<button v-if="!complete" :disabled="!!busy || offline" @click="download">{{busy>0?'第 '+busy+' 章下載中…':countSaved?'繼續下載':'↓ 下載整章'}}</button>
+<button v-if="countSaved" :disabled="!!busy" @click="removeChapter">移除下載</button>
+</div>
+<p v-if="notice" role="status">{{notice}}</p>
+<template v-for="e in list" :key="e.audio"><button class="episode" @click="open(e)"><b>{{pad(e.ep)}}</b><div>{{e.topic}}<small>{{e.title}}</small></div><time><b v-if="saved.includes(e.audio)" aria-label="已下載">✓ </b>{{clock(e.dur)}}　▶</time></button>
 <details v-if="chapter===12 && e.ep===3 && !list.some(item=>item.ep===4)" class="reading">
 <summary><b>04</b>　四大資安偵測神器　<small>閱讀劇本 · 尚無音檔</small></summary><p>對應考題：請說明 UEBA、NDR、XDR、SIEM 四種偵測工具各自的分析對象與功能重點。（課本 12.6 節，12.6.1～12.6.3、12.6.5，p. 474–475、圖 12-11）</p><p>出場角色：媽媽（旁白／重點收尾）、爸爸、阿傑、叔叔、小晴</p><p>片頭（媽媽）</p><p>晚安，歡迎回到管理資訊系統睡前故事屋，我們來到第十二章第四集囉！上一集我們認識了七大偵測分析方法，那在企業的資安維運中心裡面，究竟是用哪四款超常見的資安偵測神器來分工合作的呢？今晚就來聽聽全家怎麼用智慧社區保全中控室，把這四個容易混淆的工具一次分清楚！</p><p>故事上段（爸爸、阿傑）</p><p>爸爸：阿傑，今天管理員帶我們參觀社區新蓋的保全中控室，他說這就像企業的資安維運中心 SOC，裡面有四位分工超細的偵測神器。先說第一個，UEBA 是什麼呀？</p><p>阿傑：爸，UEBA 就是使用者與實體行為分析！它的分析對象很明確，就是使用者帳號跟設備這些實體的行為模式。它會透過 AI 跟機器學習建立每個人的正常行為基線，只要某個帳號或電腦突然偏離常態，像是平常不加班的人半夜狂抓機密檔案，它就能動態偵測出帳號盜用、零時差攻擊，或是內部人員的濫用行為！</p><p>爸爸：喔！所以 UEBA 是專門盯著人跟設備的行為。那第二個 NDR 呢？</p><p>阿傑：NDR 是網路偵測與回應，顧名思義，它的分析對象是進出網路，以及內部設備之間的網路流量與封包行為！</p><p>爸爸：等等，它跟傳統防毒不一樣嗎？</p><p>阿傑：差很多喔！NDR 不依賴特徵碼，而是用 AI 跟機器學習去偵測加密流量、駭客在內網裡偷偷鑽來鑽去的橫向移動，還有不落地、沒檔案的無檔案攻擊這些未知網路威脅，而且發現之後還能連動封鎖跟發出警示！一個盯人跟設備，一個盯網路流量，分工超清楚吧！</p><p>故事下段（叔叔、小晴）</p><p>叔叔：小晴，剛剛阿傑講了盯行為的 UEBA 跟盯流量的 NDR，那第三個 XDR 跟第四個 SIEM 聽起來都很像大總管，它們到底差在哪裡呀？</p><p>小晴：叔叔問到考點核心了！先講 XDR，叫延伸偵測與回應。以前企業端點裝一套、網路裝一套、雲端跟郵件又各裝一套，彼此互不講話，叫做資安孤島。XDR 的分析對象就是跨端點、網路、雲端與郵件等多層級的多元資料！</p><p>叔叔：喔！把它們全部打通就對了！</p><p>小晴：沒錯！XDR 的功能重點就是打破資安孤島，透過關聯性引擎把駭客從寄釣魚信到入侵端點、再鑽進雲端的複合型攻擊路徑整條串起來，而且能執行自動化警示、封鎖跟修復，特別適合 SOC 團隊使用。</p><p>叔叔：那 SIEM 呢？安全資訊與事件管理，它不是也很會整合嗎？</p><p>小晴：對，但 SIEM 的分析對象重點在於全域日誌！它會把防火牆、IDS 與 IPS、端點防護 EDR 還有各種應用系統產生的日誌全部集中起來。透過規則比對跟關聯分析產出告警，最重要的是能幫資安人員重建整個事件的時間軸跟攻擊路徑，就像飛機的黑盒子加總指揮台，是整個 SOC 最核心的平台喔！</p><p>重點收尾（媽媽）</p><p>四大偵測神器一對照，是不是再也不會搞混了呢？媽媽幫你把第十二章第七題的比較表快速複習一次。第一，UEBA 使用者與實體行為分析，分析對象是使用者帳號與設備等實體的行為模式；功能重點是透過 AI 與機器學習建立正常行為基線，動態偵測偏離常態的帳號盜用、零時差攻擊或內部人員濫用行為。第二，NDR 網路偵測與回應，分析對象是進出網路及內部設備間的網路流量與封包行為；功能重點是不依賴特徵碼，以 AI 與機器學習偵測加密流量、橫向移動與無檔案等未知網路攻擊，並可連動封鎖與警示。第三，XDR 延伸偵測與回應，分析對象是跨端點、網路、雲端與郵件等多層級多元資料；功能重點是打破資安孤島，透過關聯性引擎串聯複合型攻擊路徑，執行自動化警示、封鎖與修復，適合 SOC 使用。第四，SIEM 安全資訊與事件管理，分析對象是集中自防火牆、IDS 與 IPS、EDR 與應用系統的全域日誌；功能重點是整合安全資訊與事件管理，透過規則比對與關聯分析產出告警、重建事件時間軸與攻擊路徑，是 SOC 核心平台。記住口訣：UEBA 盯人機行為、NDR 盯網路流量、XDR 跨層打通自動修、SIEM 集中全域日誌建時間軸。深呼吸一下，我們進到下一集。</p></details></template>
 </article>
@@ -52,6 +59,6 @@ try { document.documentElement.dataset.theme = localStorage.getItem('mis-theme')
 </div>
 <div v-if="home" class="meter"><div :style="{width:Math.min(100,100*elapsed/current.dur)+'%'}"></div></div>
 <div id="status" role="status">{{error}}</div>
-<audio @playing="playing=true;error=''" @pause="playing=false" controls ref="audio" preload="none" @timeupdate="tick" :loop="repeatOne" @ended="ended" @loadedmetadata="resume" @error="error='音檔載入失敗，請重新整理'"></audio>
+<audio @playing="playing=true;error=''" @pause="playing=false" controls ref="audio" preload="none" @timeupdate="tick" :loop="repeatOne" @ended="ended" @loadedmetadata="resume" @error="error=offline?'這集尚未下載，請連線後播放':'音檔載入失敗，請重新整理'"></audio>
 </footer></div>
-<script src="vue.js"></script><script src="library.js?v=chapters12"></script><script src="app.js?v=dock1"></script></html>
+<script src="vue.js"></script><script src="library.js?v=pwa1"></script><script src="pwa.js?v=pwa1"></script><script src="app.js?v=pwa1"></script></html>

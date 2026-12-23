@@ -5,6 +5,7 @@ const last=book.find(e=>e.audio===get('last'))
 const themes={indigo:'午夜靛藍',graphite:'石墨黑',cocoa:'暖調可可',lavender:'霧夜薰衣草'}
 const initial=document.documentElement.dataset.theme
 Vue.createApp({
+ mixins:[radioFeatures],
  watch:{
    theme:{immediate:true,handler(value){
      const root=document.documentElement
@@ -45,6 +46,7 @@ Vue.createApp({
      this.line=0;this.elapsed=0;this.follow=true;this.error='';this.pending=null
      save('last',e.audio)
      a.src=e.audio;a.defaultPlaybackRate=a.playbackRate=this.speed
+     this.media(e)
      this.center();this.play()
    },
    toggle(){if(this.$refs.audio.paused)this.play();else this.$refs.audio.pause()},
