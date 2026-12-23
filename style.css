@@ -1,6 +1,6 @@
 :root{--bg:#141620;--accent:#a5b4fc;--panel:#23283b;--fg:#e4e7f3;--muted:#a4acc2}
 :root[data-theme=graphite]{--bg:#18181b;--accent:#fb7185;--panel:#29292e;--fg:#e9e7ea;--muted:#b4afb6}
-:root[data-theme=cocoa]{--bg:#211e1d;--accent:#d6bba0;--panel:#352e2b;--fg:#ede3d9;--muted:#bdb0a6}
+:root[data-theme=cocoa]{--bg:#211e1d;--accent:#ffd477;--panel:#352e2b;--fg:#fff3df;--muted:#d3c4b4}
 :root[data-theme=lavender]{--bg:#191821;--accent:#c4b5fd;--panel:#2c283b;--fg:#ebe7f4;--muted:#b5aec6}
 :root{color-scheme:dark;--border:color-mix(in srgb,var(--muted) 22%,var(--bg));--highlight:color-mix(in srgb,var(--accent) 12%,var(--bg))}
 
@@ -34,3 +34,27 @@ article header button,.theme-picker{font-size:13px;white-space:nowrap;letter-spa
 section .active{background:var(--highlight);box-shadow:inset 3px 0 var(--accent);color:var(--fg)}
 audio{accent-color:var(--accent)}audio::-webkit-media-controls-panel{background:var(--panel)}
 @media(max-width:360px){article header{font-size:14px;gap:5px;letter-spacing:0}article header button,.theme-picker{padding:7px}}
+
+/* Keep one audio element mounted across both views. */
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+#app>article,#app>main{width:100%;min-height:0;flex:1;height:auto}
+#app>article{overflow-y:auto;overscroll-behavior:contain}
+#app>main{padding-bottom:0}
+footer{flex:none;width:100%;max-width:860px;margin:0 auto;padding:0 clamp(14px,4vw,38px) max(14px,env(safe-area-inset-bottom))}
+footer audio{display:block}
+.mini{border-top:1px solid var(--border);background:var(--panel);padding:8px 16px max(10px,env(safe-area-inset-bottom));max-width:780px;border-radius:16px 16px 0 0}
+.mini audio{display:none}
+.now{display:flex;align-items:center;gap:6px}
+.now button{background:transparent;padding:0}
+.now .track{flex:1;min-width:0;text-align:left;padding:3px 0}
+.track small{font-size:12px;margin-bottom:3px;color:var(--accent)}
+.track strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.now .pause,.now .skip{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.now .pause{background:var(--accent);color:var(--bg)}
+.skip:disabled{opacity:.4;cursor:default}
+.meter{height:3px;border-radius:5px;background:var(--border);margin-top:7px;overflow:hidden}
+.meter div{height:100%;background:var(--accent)}
+:root[data-theme=cocoa] section .active{color:#ffe39c;background:#413329}
+:root[data-theme=cocoa] section .active small{color:#ffce69}
+.tabs button.chosen:hover{color:var(--bg)}
+footer audio{height:54px}

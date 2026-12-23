@@ -1,10 +1,10 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MIS 故事電台</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#141620"><script>
 try { document.documentElement.dataset.theme = localStorage.getItem('mis-theme') || 'indigo' } catch {}
-</script><link rel="stylesheet" href="style.css?v=themes1">
+</script><link rel="stylesheet" href="style.css?v=dock1">
 <div id="app" v-cloak>
-<article v-if="home">
-<header><span>◖)))　MIS 故事電台</span><button v-if="last" @click="open(last)">繼續聽 ▶</button>
+<article v-show="home">
+<header><span>◖)))　MIS 故事電台</span><button v-if="last && !loaded" @click="open(last)">繼續聽 ▶</button>
 <label class="theme-picker" :title="'主題 · '+themes[theme]">
 <span aria-hidden="true">主題 ▾</span>
 <select aria-label="切換主題" v-model="theme">
@@ -36,7 +36,22 @@ try { document.documentElement.dataset.theme = localStorage.getItem('mis-theme')
   <button :aria-pressed="repeatOne" aria-label="單曲重複" @click="repeatOne=!repeatOne">單曲重複 · {{repeatOne?'開':'關'}}</button>
   <button :disabled="!following" :title="following?.title" @click="open(following)">下一篇<span aria-hidden="true"> ›</span></button>
 </div>
+</main>
+<footer v-show="loaded" :class="{mini:home}" aria-label="播放列">
+<div v-if="home" class="now">
+  <button class="track" @click="showPlayer()" aria-label="回到目前字幕">
+    <small>第 {{current.chapter}} 章 · EP{{pad(current.ep)}}　{{clock(elapsed)}} / {{clock(current.dur)}}</small>
+    <strong>{{current.title}}</strong>
+  </button>
+  <button class="pause" @click="toggle" :aria-label="playing?'暫停':'播放'">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path :d="playing?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3l15 9-15 9z'"/></svg>
+  </button>
+  <button class="skip" @click="loadEpisode(following)" :disabled="!following" aria-label="下一篇">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 4l12 8-12 8zM17 4h3v16h-3z"/></svg>
+  </button>
+</div>
+<div v-if="home" class="meter"><div :style="{width:Math.min(100,100*elapsed/current.dur)+'%'}"></div></div>
 <div id="status" role="status">{{error}}</div>
-<audio controls ref="audio" preload="none" @timeupdate="tick" :loop="repeatOne" @ended="ended" @loadedmetadata="resume" @error="error='音檔載入失敗，請重新整理'"></audio>
-</main></div>
-<script src="vue.js"></script><script src="library.js?v=chapters12"></script><script src="app.js?v=themes1"></script></html>
+<audio @playing="playing=true;error=''" @pause="playing=false" controls ref="audio" preload="none" @timeupdate="tick" :loop="repeatOne" @ended="ended" @loadedmetadata="resume" @error="error='音檔載入失敗，請重新整理'"></audio>
+</footer></div>
+<script src="vue.js"></script><script src="library.js?v=chapters12"></script><script src="app.js?v=dock1"></script></html>
