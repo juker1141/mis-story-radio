@@ -5,7 +5,7 @@
 <header><span>◖)))　MIS 故事電台</span><button v-if="last" @click="open(last)">繼續聽 ▶</button></header>
 <div class="hero"><img src="icon.png" alt=""><small>管理資訊系統　 /　 期末複習</small><h1>今天想聽哪一章？</h1>
 <div class="tabs"><button v-for="c in chapters" :class="{chosen:c===chapter}" @click="chapter=c">第 {{c}} 章</button></div></div>
-<div class="meta"><strong>{{chapter===6?'日光茶飲店一家人':'第 '+chapter+' 章'}}</strong><span>{{list.length}} 集 ・ {{Math.round(list.reduce((a,e)=>a+e.dur,0)/60)}} 分鐘</span></div>
+<div class="meta"><strong>{{list[0].series || (chapter===6?'日光茶飲店一家人':'第 '+chapter+' 章')}}</strong><span>{{list.length}} 集 ・ {{Math.round(list.reduce((a,e)=>a+e.dur,0)/60)}} 分鐘</span></div>
 <button v-for="e in list" :key="e.audio" class="episode" @click="open(e)"><b>{{pad(e.ep)}}</b><div>{{e.topic}}<small>{{e.title}}</small></div><time>{{clock(e.dur)}}　▶</time></button>
 </article>
 <main v-show="!home">
@@ -18,4 +18,4 @@
 <div id="status" role="status">{{error}}</div>
 <audio controls ref="audio" preload="none" @timeupdate="tick" @ended="next" @loadedmetadata="resume" @error="error='音檔載入失敗，請重新整理'"></audio>
 </main></div>
-<script src="vue.js"></script><script src="library.js"></script><script src="app.js"></script></html>
+<script src="vue.js"></script><script src="library.js?v=6-8-9"></script><script src="app.js"></script></html>
