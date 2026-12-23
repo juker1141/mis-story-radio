@@ -2,8 +2,18 @@ const book=window.library
 function get(k){try{return localStorage.getItem(k)}catch{}}
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 const last=book.find(e=>e.audio===get('last'))
+const themes={indigo:'午夜靛藍',graphite:'石墨黑',cocoa:'暖調可可',lavender:'霧夜薰衣草'}
+const initial=document.documentElement.dataset.theme
 Vue.createApp({
- data:()=>({book,last,home:true,current:last||book[0],chapter:(last||book[0]).chapter,
+ watch:{
+   theme:{immediate:true,handler(value){
+     const root=document.documentElement
+     root.dataset.theme=value
+     document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--bg').trim()
+     save('mis-theme',value)
+   }}
+ },
+ data:()=>({themes,theme:Object.hasOwn(themes,initial)?initial:'indigo',book,last,home:true,current:last||book[0],chapter:(last||book[0]).chapter,
    repeatOne:false,speed:1,line:0,follow:true,error:'',pending:null}),
  computed:{
    position(){return book.findIndex(e=>e.audio===this.current.audio)},
