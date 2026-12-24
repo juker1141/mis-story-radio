@@ -1,7 +1,7 @@
-const shell='mis-radio-ui-40e80e4d57787627'
+const shell='mis-radio-ui-0904f1784e9e419b'
 const audioCache='mis-radio-audio-v1'
 const url=p=>new URL(p,self.registration.scope).href
-const assets=['index.html','style.css','vue.js','library.js','app.js','pwa.js','manifest.webmanifest','icon.png']
+const assets=['index.html','style.css','vue.js','library.js','app.js','pwa.js','manifest.webmanifest','boba-180.png','boba-192.png','boba-512.png']
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(shell).then(cache=>cache.addAll(assets.map(p=>new Request(url(p),{cache:'reload'})))))
 })

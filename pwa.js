@@ -53,7 +53,7 @@ const radioFeatures={
    media(e){
      if(!('mediaSession' in navigator))return
      const session=navigator.mediaSession
-     try{session.metadata=new MediaMetadata({title:e.title,artist:'MIS 故事電台',album:'第 '+e.chapter+' 章 · EP'+e.ep,artwork:[{src:new URL('icon.png',location.href).href,sizes:'512x512',type:'image/png'}]})}catch{}
+     try{session.metadata=new MediaMetadata({title:e.title,artist:'MIS 故事電台',album:'第 '+e.chapter+' 章 · EP'+e.ep,artwork:[{src:new URL('boba-512.png',location.href).href,sizes:'512x512',type:'image/png'}]})}catch{}
      const handlers={play:()=>this.play(),pause:()=>this.$refs.audio.pause(),
        previoustrack:this.previous?()=>this.loadEpisode(this.previous):null,
        nexttrack:this.following?()=>this.loadEpisode(this.following):null}

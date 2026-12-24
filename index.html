@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MIS 故事電台</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#141620"><script>
+<link rel="manifest" href="manifest.webmanifest?v=boba"><link rel="apple-touch-icon" sizes="180x180" href="boba-180.png"><link rel="icon" href="boba-192.png"><meta name="theme-color" content="#141620"><script>
 try { document.documentElement.dataset.theme = localStorage.getItem('mis-theme') || 'indigo' } catch {}
 </script><link rel="stylesheet" href="style.css?v=cocoa2">
 <div id="app" v-cloak>
@@ -61,4 +61,4 @@ try { document.documentElement.dataset.theme = localStorage.getItem('mis-theme')
 <div id="status" role="status">{{error}}</div>
 <audio @playing="playing=true;error=''" @pause="playing=false" controls ref="audio" preload="none" @timeupdate="tick" :loop="repeatOne" @ended="ended" @loadedmetadata="resume" @error="error=offline?'這集尚未下載，請連線後播放':'音檔載入失敗，請重新整理'"></audio>
 </footer></div>
-<script src="vue.js"></script><script src="library.js?v=text0811"></script><script src="pwa.js?v=pwa1"></script><script src="app.js?v=pwa1"></script></html>
+<script src="vue.js"></script><script src="library.js?v=text0811"></script><script src="pwa.js?v=boba"></script><script src="app.js?v=pwa1"></script></html>

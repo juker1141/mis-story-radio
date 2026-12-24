@@ -1,1 +1,1 @@
-{"name":"MIS 故事電台","short_name":"MIS 電台","start_url":"./","display":"standalone","background_color":"#141620","theme_color":"#141620","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
+{"name":"MIS 故事電台","short_name":"MIS 電台","start_url":"./","display":"standalone","background_color":"#141620","theme_color":"#141620","icons":[{"src":"boba-192.png","sizes":"192x192","type":"image/png"},{"src":"boba-512.png","sizes":"512x512","type":"image/png"}]}
